@@ -14,7 +14,7 @@ RUN node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.
 RUN npm install --no-audit --no-fund
 RUN npm --prefix frontend install --no-audit --no-fund
 
-# Copy project source
+# Copy project source (use exact npm scripts / local binaries, keep startup fast & reliable)
 COPY prisma ./prisma
 COPY dataset ./dataset
 COPY backend ./backend
@@ -24,10 +24,12 @@ COPY frontend ./frontend
 COPY scripts ./scripts
 COPY tsconfig.base.json ./
 
+# Ensure Unix line endings on shell script just in case
+RUN sed -i 's/\r$//' scripts/start-prod.sh && chmod +x scripts/start-prod.sh
+
 # Generate Prisma Client & build React frontend
-RUN npx prisma generate
+RUN ./node_modules/.bin/prisma generate
 RUN npm --prefix frontend run build
-RUN chmod +x scripts/start-prod.sh
 
 ENV NODE_ENV=production
 EXPOSE 10000

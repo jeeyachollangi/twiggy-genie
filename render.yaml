@@ -15,7 +15,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: GEMINI_API_KEY
-        sync: false
+        value: ""
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
       - key: ENABLE_ORDER_SIMULATOR

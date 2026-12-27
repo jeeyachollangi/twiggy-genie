@@ -39,6 +39,13 @@ function hashPassword(password: string): string {
 }
 
 async function seed() {
+  const existingR = await prisma.restaurant.count();
+  const existingD = await prisma.dish.count();
+  if (existingR === 120 && existingD === 3000 && process.env.FORCE_SEED !== 'true') {
+    console.log('[seed] Dataset already present (120 restaurants, 3000 dishes). Skipping re-seed.');
+    return;
+  }
+
   const datasetDir = path.resolve(process.cwd(), 'dataset', 'twiggy_genie_v1');
   const restaurantsPath = path.join(datasetDir, 'restaurants.json');
   const dishesPath = path.join(datasetDir, 'dishes.json');
@@ -79,8 +86,8 @@ async function seed() {
     });
   }
 
-  // Upsert dishes in batches for speed
-  const batchSize = 100;
+  // Upsert dishes in gentle batches so Render free-tier Postgres never runs out of connections
+  const batchSize = 20;
   for (let i = 0; i < dishes.length; i += batchSize) {
     const batch = dishes.slice(i, i + batchSize);
     await Promise.all(
