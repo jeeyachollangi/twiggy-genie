@@ -3,12 +3,14 @@ import path from 'node:path';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
+const resolvedPort = Number(process.env.PORT || 4000);
+
 export const config = {
-  port: Number(process.env.PORT || 4000),
+  port: resolvedPort,
   mcpPort: Number(process.env.MCP_PORT || 4001),
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
-  apiBaseUrl: process.env.API_BASE_URL || `http://localhost:${process.env.PORT || 4000}`,
-  mcpServerUrl: process.env.MCP_SERVER_URL || `http://localhost:${process.env.PORT || 4000}/mcp`,
+  apiBaseUrl: process.env.API_BASE_URL || `http://127.0.0.1:${resolvedPort}`,
+  mcpServerUrl: process.env.MCP_SERVER_URL || `http://127.0.0.1:${resolvedPort}/mcp`,
   jwtSecret: process.env.JWT_SECRET || 'twiggy-genie-dev-secret-change-in-production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   geminiApiKey: process.env.GEMINI_API_KEY || '',

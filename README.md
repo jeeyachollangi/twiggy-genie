@@ -1,5 +1,7 @@
 # Twiggy Genie — AI-Powered Food Ordering Platform
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jeeyachollangi/twiggy-genie)
+
 Twiggy Genie is a full-stack, production-quality food ordering platform operating across six Indian cities (**Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune**). It combines a real Commerce REST API, a PostgreSQL database seeded with the supplied dataset (**120 restaurants, 3,000 dishes**), a remote **Streamable HTTP MCP Server** with 8 typed tools, the **Genie AI Agent** connected to the exact same MCP server, and a modern **React + TypeScript + Tailwind CSS** web application.
 
 ---

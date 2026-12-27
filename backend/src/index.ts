@@ -1,5 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
+import fs from 'node:fs';
+import path from 'node:path';
 import { ZodError } from 'zod';
 import { config } from './config.js';
 import { prisma } from './db.js';
@@ -63,6 +65,19 @@ export function createApp() {
   app.use('/api/orders', orderRoutes);
   app.use('/api/chat', chatRoutes);
 
+  // Serve built React frontend when available (single-service production deploy on Render)
+  const frontendDist = path.resolve(process.cwd(), 'frontend', 'dist');
+  if (fs.existsSync(path.join(frontendDist, 'index.html'))) {
+    app.use(express.static(frontendDist));
+    app.get('*', (req: Request, res: Response, next: NextFunction) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/mcp') || req.path === '/health') {
+        next();
+        return;
+      }
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  }
+
   // 404 handler
   app.use((req: Request, res: Response) => {
     res.status(404).json({
@@ -107,7 +122,7 @@ const isDirectRun =
 
 if (isDirectRun) {
   const app = createApp();
-  const server = app.listen(config.port, () => {
+  const server = app.listen(config.port, '0.0.0.0', () => {
     console.log(`[api] Twiggy Genie Commerce API running on http://localhost:${config.port}`);
     console.log(`[mcp] Twiggy MCP Server (Streamable HTTP) mounted at http://localhost:${config.port}/mcp`);
     console.log(
