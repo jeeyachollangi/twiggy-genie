@@ -1,0 +1,45 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie - AI-powered food ordering platform with Commerce API, MCP Server, Gemini AI Agent, and React Frontend",
+  "scripts": {
+    "db:start": "node scripts/start-db.mjs",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push --skip-generate",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts",
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "tsx watch backend/src/index.ts",
+    "dev:mcp": "tsx watch mcp-server/src/standalone.ts",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "tsc -p backend/tsconfig.json",
+    "build": "npm run build:backend && npm run build:frontend",
+    "start": "node backend/dist/index.js",
+    "test": "node --import tsx --test tests/api-and-mcp.test.ts",
+    "eval": "tsx evaluations/eval.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@prisma/client": "^6.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@embedded-postgres/windows-x64": "^19.0.0-beta.20",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/node": "^22.14.0",
+    "concurrently": "^9.1.2",
+    "embedded-postgres": "19.0.0-beta.20",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

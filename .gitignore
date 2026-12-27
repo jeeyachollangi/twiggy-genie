@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.pgdata/
+*.log
+dataset/twiggy_genie_v1.zip
+coverage/

@@ -1,0 +1,10 @@
+{
+  "name": "@twiggy-genie/mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Remote MCP Server (Streamable HTTP + Bearer auth + 8 mandatory tools)",
+  "scripts": {
+    "dev": "tsx watch src/standalone.ts",
+    "start": "tsx src/standalone.ts"
+  }
+}

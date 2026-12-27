@@ -1,0 +1,9 @@
+{
+  "name": "@twiggy-genie/agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Genie AI Food Ordering Agent (Gemini function calling over MCP Streamable HTTP)",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
